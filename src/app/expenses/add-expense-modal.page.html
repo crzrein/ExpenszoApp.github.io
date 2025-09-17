@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar class="header-toolbar">
+    <ion-title><ion-icon [name]="isEditing ? 'create' : 'add-circle'"></ion-icon> {{ isEditing ? 'Edit Expense' : 'Add Expense' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding modal-content">
+  <form (ngSubmit)="submitExpense()">
+    <ion-item class="amount-item">
+      <ion-icon name="wallet" slot="start"></ion-icon>
+      <ion-label position="floating">Amount</ion-label>
+      <ion-input type="number" [(ngModel)]="newExpense.amount" name="amount" required></ion-input>
+    </ion-item>
+    <ion-item class="category-item">
+      <ion-icon name="list" slot="start"></ion-icon>
+      <ion-label position="floating">Category</ion-label>
+      <ion-select [(ngModel)]="newExpense.category" name="category" required>
+        <ion-select-option value="Food"><ion-icon name="restaurant"></ion-icon> Food</ion-select-option>
+        <ion-select-option value="Transport"><ion-icon name="car"></ion-icon> Transport</ion-select-option>
+        <ion-select-option value="Shopping"><ion-icon name="bag"></ion-icon> Shopping</ion-select-option>
+        <ion-select-option value="Others"><ion-icon name="ellipsis-horizontal"></ion-icon> Others</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item class="date-item">
+      <ion-icon name="calendar" slot="start"></ion-icon>
+      <ion-label position="floating">Date</ion-label>
+      <ion-datetime displayFormat="MMM DD, YYYY" [(ngModel)]="newExpense.date" name="date" required></ion-datetime>
+    </ion-item>
+    <ion-item class="notes-item">
+      <ion-icon name="document-text" slot="start"></ion-icon>
+      <ion-label position="floating">Notes</ion-label>
+      <ion-textarea [(ngModel)]="newExpense.notes" name="notes"></ion-textarea>
+    </ion-item>
+    <ion-button expand="block" type="submit" class="submit-btn">{{ isEditing ? 'Update Expense' : 'Add Expense' }}</ion-button>
+  </form>
+</ion-content>

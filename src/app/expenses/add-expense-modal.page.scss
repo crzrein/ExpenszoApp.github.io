@@ -1,0 +1,49 @@
+.header-toolbar {
+  --background: #6ABF91;
+  --color: white;
+}
+
+.modal-content {
+  --background: #FBF5DE;
+}
+
+.amount-item {
+  --border-color: #DC3C22;
+  --background: rgba(220, 60, 34, 0.1);
+  --border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.category-item {
+  --border-color: #3D74B6;
+  --background: rgba(61, 116, 182, 0.1);
+  --border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.date-item {
+  --border-color: #EAC8A6;
+  --background: rgba(234, 200, 166, 0.1);
+  --border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.notes-item {
+  --border-color: #FBF5DE;
+  --background: rgba(251, 245, 222, 0.1);
+  --border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.submit-btn {
+  margin-top: 16px;
+  --background: #6ABF91;
+  --color: white;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+}
+
+ion-icon {
+  color: #242323;
+}

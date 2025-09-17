@@ -1,0 +1,86 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Import Anonymous Pro font */
+@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Markazi+Text:wght@400..700&family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap');
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Custom global styles */
+:root {
+  --ion-toolbar-background: #6ABF91;
+  --ion-toolbar-color: white;
+  --ion-tab-bar-background: #6ABF91;
+  --ion-tab-bar-color: white;
+  --ion-tab-bar-color-selected: #FBF5DE;
+
+  --ion-color-primary: #6ABF91;
+  --ion-color-primary-contrast: #FBF5DE;
+  --ion-background-color: #FBF5DE;
+}
+
+.dark {
+  --ion-toolbar-background: #1a1a1a;
+  --ion-toolbar-color: #FBF5DE;
+  --ion-tab-bar-background: #1a1a1a;
+  --ion-tab-bar-color: #FBF5DE;
+  --ion-tab-bar-color-selected: #6ABF91;
+
+  --ion-color-primary: #6ABF91;
+  --ion-color-primary-contrast: #FBF5DE;
+  --ion-background-color: #121212;
+}
+
+body {
+  font-family: 'Anonymous Pro', monospace;
+  background-color: #FBF5DE;
+}
+
+.dark body {
+  background-color: #121212;
+}
+
+ion-app {
+  background-color: #FBF5DE;
+}
+
+.dark ion-app {
+  background-color: #121212;
+}
+
+.dark ion-label {
+  color: var(--ion-color-light);
+}
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+@import "@ionic/angular/css/palettes/dark.class.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */

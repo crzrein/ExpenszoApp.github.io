@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <img src="assets/LOGO.png" alt="Expenszo Logo" class="logo">
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <h2>Login</h2>
+    <p>Please sign in to your account</p>
+
+    <ion-list>
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input type="email" [(ngModel)]="email" placeholder="Enter your email" required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input type="password" [(ngModel)]="password" placeholder="Enter your password"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" color="primary" (click)="login()">
+      <ion-icon name="log-in-outline" slot="start"></ion-icon>
+      Login
+    </ion-button>
+
+    <p class="signup-link">
+      Don't have an account? <a (click)="goToSignup()">Sign up</a>
+    </p>
+  </div>
+</ion-content>

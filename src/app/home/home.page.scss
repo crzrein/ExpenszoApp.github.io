@@ -1,0 +1,147 @@
+.welcome-section {
+  font-family: "Sofia Sans", sans-serif;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.welcome-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  margin-top: 40px;
+  margin-bottom: 8px;
+}
+
+.welcome-subtitle {
+  font-size: 1rem;
+  color: var(--ion-color-medium);
+}
+
+.expense-card, .budget-card, .quick-stats {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+  margin-bottom: 16px;
+}
+
+.expense-card ion-card-title,
+.budget-card ion-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.total-expenses {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--ion-color-primary);
+  text-align: center;
+  margin: 16px 0;
+}
+
+.budget-info {
+  margin-bottom: 16px;
+}
+
+.budget-info p {
+  font-family: "Sofia Sans", sans-serif;
+  margin: 4px 0;
+  font-size: 1rem;
+}
+
+.budget-progress {
+  height: 8px;
+  margin-bottom: 8px;
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 16px;
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  min-width: 140px;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.stat-item ion-icon {
+  font-size: 28px;
+  color: var(--ion-color-primary);
+  margin-bottom: 12px;
+}
+
+.stat-item p {
+  font-size: 1rem;
+  color: var(--ion-color-medium);
+  margin: 6px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-item h3 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--ion-color-dark);
+  margin: 0;
+}
+
+.quick-stats-container {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.selected-month {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ion-color-dark);
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.selected-month:hover {
+  color: var(--ion-color-primary);
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ion-color-light);
+  margin-left: 8px;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-avatar ion-icon {
+  font-size: 32px;
+  color: var(--ion-color-light);
+}
+
+.app-logo {
+  height: 40px;
+  margin-left: 12px;
+  object-fit: contain;
+}

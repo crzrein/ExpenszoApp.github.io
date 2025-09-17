@@ -1,0 +1,31 @@
+.logo {
+  height: 40px;
+  display: block;
+  margin: 0 auto;
+}
+
+.signup-container {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+
+  .login-link {
+    margin-top: 20px;
+    color: #666;
+
+    a {
+      color: var(--ion-color-primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+  }
+}

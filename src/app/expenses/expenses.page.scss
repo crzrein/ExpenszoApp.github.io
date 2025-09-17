@@ -1,0 +1,52 @@
+.search-bar {
+  margin-bottom: 16px;
+  --border-radius: 12px;
+  --background: var(--ion-color-light);
+}
+
+.expenses-list {
+  background: transparent;
+}
+
+.expense-item {
+  --border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --inner-padding-end: 0;
+  display: flex;
+  align-items: center;
+}
+
+.expense-item ion-avatar {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expense-item ion-avatar ion-icon {
+  font-size: 24px;
+}
+
+.expense-item h2 {
+  font-weight: 600;
+  color: var(--ion-color-dark);
+}
+
+.expense-item p {
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+}
+
+.edit-btn, .delete-btn {
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+.add-fab {
+  --border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

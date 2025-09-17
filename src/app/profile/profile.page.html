@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="profile-header">
+    <div class="profile-avatar-container">
+      <ion-avatar class="profile-avatar">
+        <img *ngIf="profilePicture" [src]="profilePicture" alt="Profile Picture" />
+        <ion-icon *ngIf="!profilePicture" name="person-circle-outline"></ion-icon>
+      </ion-avatar>
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+        id="profile-picture-input"
+        class="file-input"
+      />
+      <label for="profile-picture-input" class="file-input-label">
+        <ion-icon name="camera-outline"></ion-icon>
+      </label>
+      <button *ngIf="profilePicture" class="remove-btn" (click)="removeProfilePicture()" aria-label="Remove profile picture">
+        <ion-icon name="trash-outline"></ion-icon>
+      </button>
+    </div>
+    <h2 class="profile-name">{{ name || 'Your Name' }}</h2>
+    <p class="profile-subtitle">Manage your profile settings</p>
+  </div>
+
+  <ion-list class="profile-list">
+    <ion-item class="profile-item">
+      <ion-icon name="person-outline" slot="start"></ion-icon>
+      <ion-label position="floating">Name</ion-label>
+      <ion-input type="text" [(ngModel)]="name" placeholder="Enter your name"></ion-input>
+    </ion-item>
+
+    <ion-item class="profile-item">
+      <ion-icon name="mail-outline" slot="start"></ion-icon>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input type="email" [(ngModel)]="email" placeholder="Enter your email"></ion-input>
+    </ion-item>
+
+    <ion-item class="profile-item">
+      <ion-icon name="cash-outline" slot="start"></ion-icon>
+      <ion-label position="floating">Monthly Budget</ion-label>
+      <ion-input type="number" [(ngModel)]="budget" placeholder="Enter budget amount"></ion-input>
+    </ion-item>
+
+    <ion-item class="profile-item">
+      <ion-icon name="moon-outline" slot="start"></ion-icon>
+      <ion-label>Dark Mode</ion-label>
+      <ion-toggle [(ngModel)]="darkMode" (ngModelChange)="onDarkModeChange()" slot="end"></ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" color="secondary" class="save-btn" (click)="saveProfile()">
+    <ion-icon name="save-outline" slot="start"></ion-icon>
+    Save Profile
+  </ion-button>
+
+  <ion-button expand="block" color="danger" class="logout-btn" (click)="logout()">
+    <ion-icon name="log-out-outline" slot="start"></ion-icon>
+    Logout
+  </ion-button>
+
+  <ion-card class="budget-summary-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="bar-chart-outline"></ion-icon>
+        Budget Summary
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="summary-item">
+        <ion-icon name="wallet-outline"></ion-icon>
+        <span>Monthly Budget: ₱{{ budget || 0 }}</span>
+      </div>
+      <div class="summary-item">
+        <ion-icon name="trending-down-outline"></ion-icon>
+        <span>Expenses this Month: ₱{{ totalExpenses || 0 }}</span>
+      </div>
+      <div class="summary-item remaining">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span>Remaining: ₱{{ (budget || 0) - (totalExpenses || 0) }}</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

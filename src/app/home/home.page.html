@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <img src="assets/LOGO.png" alt="App Logo" class="app-logo">
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="welcome-section">
+    <h1 class="welcome-title">Hello! {{ userName ? ', ' + userName : '' }}!</h1>
+    <p class="welcome-subtitle">Here's your expense overview</p>
+  </div>
+
+  <ion-card class="expense-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="wallet-outline"></ion-icon>
+        Total Expenses
+      </ion-card-title>
+      <ion-card-subtitle>{{ selectedMonth | date: 'MMMM yyyy' }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <h2 class="total-expenses">₱{{ totalExpenses | number:'1.2-2' }}</h2>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="budget-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="pie-chart-outline"></ion-icon>
+        Budget Overview
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="budget-info">
+        <p><strong>Monthly Budget:</strong> ₱{{ monthlyBudget | number:'1.0-0' }}</p>
+        <p><strong>Spent:</strong> ₱{{ spentAmount | number:'1.2-2' }}</p>
+        <p><strong>Remaining:</strong> ₱{{ remainingAmount | number:'1.2-2' }}</p>
+      </div>
+      <ion-progress-bar [value]="budgetUsedPercent" [color]="budgetIndicatorColor" class="budget-progress"></ion-progress-bar>
+      <p class="progress-text">{{ (budgetUsedPercent * 100) | number:'1.0-0' }}% of budget is used</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="quick-stats">
+    <ion-card-header>
+      <ion-card-title>Quick Stats</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="quick-stats-container">
+        <div class="stat-item calendar-stat">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <p class="selected-month" (click)="openMonthModal()">{{ selectedMonth | date: 'MMMM yyyy' }}</p>
+          <h3>{{ daysInMonth }}</h3>
+        </div>
+        <div class="stat-item avg-daily-stat">
+          <ion-icon name="trending-up-outline"></ion-icon>
+          <p>Avg. Daily</p>
+          <h3>₱{{ averageDaily | number:'1.2-2' }}</h3>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-modal [isOpen]="isMonthModalOpen" (willDismiss)="closeMonthModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Select Month</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeMonthModal()">Cancel</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-datetime presentation="month-year" [(ngModel)]="tempSelectedMonth" (ionChange)="onMonthSelected($event)"></ion-datetime>
+        <ion-button expand="block" (click)="confirmMonthSelection()">Confirm</ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Expenses</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-searchbar placeholder="Search expenses..." class="search-bar" [(ngModel)]="searchTerm" (ionInput)="filterExpenses()"></ion-searchbar>
+
+  <ion-list class="expenses-list">
+    <ion-item *ngFor="let expense of filteredExpenses" class="expense-item">
+      <ion-avatar slot="start">
+        <ion-icon [name]="getCategoryIcon(expense.category)" size="large"></ion-icon>
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ expense.category }} - ₱{{ expense.amount }}</h2>
+        <p>{{ expense.date | date:'mediumDate' }} - {{ expense.notes || 'No notes' }}</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="primary" class="edit-btn" (click)="editExpense(expense)">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button slot="end" fill="clear" color="danger" class="delete-btn" (click)="deleteExpense(expense)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="secondary" class="add-fab" (click)="openAddExpenseModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
